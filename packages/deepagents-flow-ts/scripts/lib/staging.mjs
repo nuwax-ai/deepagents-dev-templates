@@ -21,6 +21,7 @@ export const STAGING_EXCLUDES = [
   ".claude",
   ".opencode",
   ".codex",
+  ".nuwax-harness",
   "node_modules",
   "dist-packages",
   "logs",
