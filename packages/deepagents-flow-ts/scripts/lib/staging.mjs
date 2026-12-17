@@ -117,9 +117,12 @@ export async function copyPackageTree(pkgDir, destDir, { excludeDist = false } =
     const dest = path.join(destDir, name);
     await cp(src, dest, {
       recursive: true,
-      filter: (source) => {
+      filter: async (source) => {
         const rel = path.relative(pkgDir, source);
-        return !shouldExclude(rel, { excludeDist });
+        if (shouldExclude(rel, { excludeDist })) return false;
+        if (!rel) return true;
+        // Windows 普通用户重建软链/junction 可能失败，悬空链接也不应打包。
+        return !(await lstat(source)).isSymbolicLink();
       },
     });
   }
