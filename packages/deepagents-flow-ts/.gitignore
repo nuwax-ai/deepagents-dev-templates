@@ -28,6 +28,9 @@ coverage/
 *.swp
 *.swo
 
+# nuwax harness
+.nuwax-harness
+
 # Package artifacts
 *.tgz
 dist-packages/
